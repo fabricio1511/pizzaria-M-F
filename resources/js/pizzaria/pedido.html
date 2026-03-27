@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazer Pedido - Pizzaria Sabor & Fogo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        nav {
+            background: #2d2d2d;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            background: #2d2d2d;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 1px solid #404040;
+        }
+
+        .card h2 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ffdd44;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #404040;
+            border-radius: 12px;
+            background: #363636;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: #888;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+            background: #3a3a3a;
+        }
+
+        select option {
+            background: #2d2d2d;
+            color: #fff;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .order-summary {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            text-align: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffdd44;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { gap: 1rem; }
+            nav a { padding: 0.6rem 1rem; font-size: 0.95rem; }
+            .container { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-shopping-cart"></i> Fazer Pedido</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="cardapio.html"><i class="fas fa-pizza-slice"></i> Cardápio</a></li>
+            <li><a href="pedido.html"><i class="fas fa-shopping-bag"></i> Pedido</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-utensils"></i> Seu Pedido</h2>
+            
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nome Completo</label>
+                <input type="text" placeholder="João Silva" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-pizza-slice"></i> Pizza</label>
+                <select required>
+                    <option value="">Escolha a pizza</option>
+                    <option value="calabresa">Calabresa - R$ 35</option>
+                    <option value="mussarela">Mussarela - R$ 32</option>
+                    <option value="frango">Frango c/ Catupiry - R$ 42</option>
+                    <option value="margherita">Margherita - R$ 38</option>
+                    <option value="quatroqueijos">4 Queijos - R$ 45</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-expand-arrows-alt"></i> Tamanho</label>
+                <select required>
+                    <option value="">Selecione o tamanho</option>
+                    <option value="pequena">Pequena (2 pessoas) +R$ 0</option>
+                    <option value="media">Média (3 pessoas) +R$ 8</option>
+                    <option value="grande">Grande (5 pessoas) +R$ 15</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Endereço Completo</label>
+                <input type="text" placeholder="Rua das Flores, 123 - Bairro Centro" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Telefone (WhatsApp)</label>
+                <input type="tel" placeholder="(11) 99999-9999" required>
+            </div>
+
+            <div class="order-summary">
+                <div>Total do Pedido: <span class="price" id="totalPrice">R$ 0,00</span></div>
+            </div>
+
+            <button class="btn">
+                <i class="fas fa-paper-plane"></i>
+                Confirmar Pedido
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Calcula preço dinamicamente
+        const pizzaSelect = document.querySelector('select:nth-of-type(1)');
+        const sizeSelect = document.querySelector('select:nth-of-type(2)');
+        const totalPrice = document.getElementById('totalPrice');
+
+        function calculatePrice() {
+            const pizza = pizzaSelect.value;
+            const size = sizeSelect.value;
+            
+            let basePrice = 0;
+            let sizePrice = 0;
+
+            // Preços das pizzas
+            const prices = {
+                'calabresa': 35,
+                'mussarela': 32,
+                'frango': 42,
+                'margherita': 38,
+                'quatroqueijos': 45
+            };
+
+            // Preços dos tamanhos
+            const sizePrices = {
+                'pequena': 0,
+                'media': 8,
+                'grande': 15
+            };
+
+            if (prices[pizza]) basePrice = prices[pizza];
+            if (sizePrices[size]) sizePrice = sizePrices[size];
+
+            const total = basePrice + sizePrice;
+            totalPrice.textContent = total ? `R$ ${total.toFixed(2).replace('.', ',')}` : 'R$ 0,00';
+        }
+
+        pizzaSelect.addEventListener('change', calculatePrice);
+        sizeSelect.addEventListener('change', calculatePrice);
+
+        // Envio do formulário
+        document.querySelector('.btn').addEventListener('click', function() {
+            const formData = {
+                nome: document.querySelector('input[type="text"]:nth-of-type(1)').value,
+                pizza: pizzaSelect.options[pizzaSelect.selectedIndex].text,
+                tamanho: sizeSelect.options[sizeSelect.selectedIndex].text,
+                endereco: document.querySelector('input[type="text"]:nth-of-type(2)').value,
+                telefone: document.querySelector('input[type="tel"]').value,
+                total: totalPrice.textContent
+            };
+
+            if (formData.nome && formData.pizza !== 'Escolha a pizza' && formData.tamanho !== 'Selecione o tamanho' && 
+                formData.endereco && formData.telefone) {
+                
+                alert(`✅ Pedido recebido!\n\n${formData.nome}\n${formData.pizza}\n${formData.tamanho}\n${formData.endereco}\n${formData.telefone}\n\nTotal: ${formData.total}\n\nCopie os dados e envie por WhatsApp!`);
+                
+                // Aqui você pode integrar com WhatsApp Web ou backend
+                const whatsappMessage = `🍕 *NOVO PEDIDO*\n\n👤 *${formData.nome}*\n🍕 *${formData.pizza}*\n📏 *${formData.tamanho}*\n📍 *${formData.endereco}*\n📱 *${formData.telefone}*\n💰 *Total: ${formData.total}*`;
+                const phone = '5511999999999'; // Seu número
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+                
+                // Limpa formulário
+                document.querySelector('form').reset();
+                calculatePrice();
+            } else {
+                alert('❌ Preencha todos os campos corretamente!');
+            }
+        });
+    </script>
+</body>
+</html>
